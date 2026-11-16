@@ -26,7 +26,7 @@ public record PersonDetails(Person person) implements UserDetails {
 
     @Override
     public String getUsername() {
-        return this.person.getName();
+        return this.person.getLogin();
     }
 
     @Override

@@ -22,7 +22,7 @@
         <div th:each="person : ${people}" class="list-item">
             <span class="list-item-index" th:text="'#' + ${personStat.count}"></span>
             <a th:href="@{/people/{id}(id=${person.getPersonId()})}"
-               th:text="${person.getName() + ', ' + person.getDateOfBirth()}"
+               th:text="${person.getName()} + ' (' + ${person.getLogin()} + ')' + ', ' + ${person.getDateOfBirth()}"
                class="list-item-link"></a>
         </div>
 

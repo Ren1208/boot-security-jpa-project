@@ -18,7 +18,7 @@
 
   <div style="font-size: 18px; padding: 15px; background-color: white;
                 border-radius: 4px; margin-bottom: 20px;">
-    <span th:text="${person.getName() + ', ' + person.getDateOfBirth()}"></span>
+    <span th:text="${person.getName()} + ' (' + ${person.getLogin()} + ')' + ', ' + ${person.getDateOfBirth()}"></span>
   </div>
 
   <div th:if="${books.isEmpty()}" class="info-box empty">

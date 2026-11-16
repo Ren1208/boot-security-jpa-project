@@ -8,7 +8,7 @@
     <div class="card-title">🏠 Главное меню</div>
 
     <div class="greeting">
-        👋 Здравствуйте, <span class="greeting-name" th:text="${person.name}">Имя</span>
+        👋 Здравствуйте, <span class="greeting-name" th:text="${person.name} + ' (' + ${person.getLogin()} + ')'">Имя</span>
         <span class="role-badge badge-super-admin"
               th:if="${person.role == 'ROLE_SUPER_ADMIN'}">Супер-админ</span>
         <span class="role-badge badge-admin"

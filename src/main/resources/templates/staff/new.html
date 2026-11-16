@@ -18,14 +18,27 @@
   <div class="card-title">➕ Создание нового сотрудника</div>
 
   <div class="alert alert-warning">
-    ℹ️ Сотрудник получит <strong>временный пароль</strong>. При первом входе система
-    потребует сменить его на постоянный. Логином является ФИО сотрудника.
+    ℹ️ Сотрудник получит <strong>временный пароль</strong> и будет входить
+    в систему по указанному <strong>логину</strong>. При первом входе система
+    потребует сменить временный пароль на постоянный.
   </div>
 
   <form th:method="POST" th:action="@{/staff}" th:object="${person}">
 
     <div class="form-group">
-      <label for="name">👤 ФИО (логин)</label>
+      <label for="login">🔑 Логин</label>
+      <input type="text" th:field="*{login}" id="login"
+             placeholder="ivanovii" autocomplete="off"/>
+      <div class="hint">
+        Латиница, цифры, точка, подчёркивание, дефис. От 4 до 50 символов.
+        Логин должен быть уникальным — используется для входа в систему.
+      </div>
+      <div class="error-message" th:if="${#fields.hasErrors('login')}"
+           th:errors="*{login}"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="name">👤 ФИО</label>
       <input type="text" th:field="*{name}" id="name"
              placeholder="Иванов Иван Иванович"/>
       <div class="hint">

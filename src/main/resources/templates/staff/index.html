@@ -9,7 +9,7 @@
     </form>
     <span class="toolbar-divider">|</span>
     <form th:method="GET" th:action="@{/staff/new}">
-        <input class="btn btn-success" type="submit" value="➕ Создать сотрудника"/>
+        <input class="btn btn-success" type="submit" value="➕ Добавить сотрудника"/>
     </form>
 </div>
 
@@ -32,6 +32,7 @@
             <tr>
                 <th>#</th>
                 <th>ФИО</th>
+                <th>Логин</th>
                 <th>Дата рождения</th>
                 <th>Роль</th>
                 <th>Статус</th>
@@ -42,6 +43,7 @@
             <tr th:each="p : ${people}">
                 <td th:text="${pStat.count}">1</td>
                 <td th:text="${p.name}"></td>
+                <td th:text="${p.login}"></td>
                 <td th:text="${p.dateOfBirth}"></td>
                 <td>
                     <span class="badge badge-super-admin"

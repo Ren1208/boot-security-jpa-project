@@ -24,7 +24,7 @@ public class PersonDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        Person person = peopleRepository.findByName(username)
+        Person person = peopleRepository.findByLogin(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found!"));
 
         return new PersonDetails(person);

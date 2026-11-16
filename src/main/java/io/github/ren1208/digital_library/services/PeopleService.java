@@ -88,8 +88,8 @@ public class PeopleService {
         }
     }
 
-    public Optional<Person> getPersonByName(String name){
-        return peopleRepository.findByName(name);
+    public Optional<Person> getPersonByLogin(String login){
+        return peopleRepository.findByLogin(login);
     }
 
 }

@@ -29,9 +29,9 @@ public class PersonValidator implements Validator {
     public void validate(Object o, Errors errors) {
         Person person = (Person) o;
 
-        peopleService.getPersonByName(person.getName()).ifPresent(foundPerson -> {
-            if (person.getPersonId() != foundPerson.getPersonId()) {
-                errors.rejectValue("name", "", "Человек с таким ФИО уже существует");
+        peopleService.getPersonByLogin(person.getLogin()).ifPresent(found -> {
+            if (person.getPersonId() != found.getPersonId()) {
+                errors.rejectValue("login", "", "Пользователь с таким логином уже существует");
             }
         });
     }

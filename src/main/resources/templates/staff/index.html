@@ -4,12 +4,26 @@
 <body>
 
 <div class="toolbar">
-    <form th:method="GET" th:action="@{/hello}">
-        <input class="btn btn-primary" type="submit" value="🏠 В главное меню"/>
+    <form th:method="GET" th:action="@{/staff}">
+        <label for="query">Поиск сотрудника (ФИО, логин): </label>
+        <input type="text" id="query" name="query" th:value="${param.query}"/>
+        <input class="btn btn-info" type="submit" value="Искать!"/>
     </form>
+
+    <form th:method="GET" th:action="@{/staff}">
+        <input class="btn btn-success" type="submit" value="👥 Все сотрудники"/>
+    </form>
+
     <span class="toolbar-divider">|</span>
+
     <form th:method="GET" th:action="@{/staff/new}">
         <input class="btn btn-success" type="submit" value="➕ Добавить сотрудника"/>
+    </form>
+
+    <span class="toolbar-divider">|</span>
+
+    <form th:method="GET" th:action="@{/hello}">
+        <input class="btn btn-primary" type="submit" value="🏠 В главное меню"/>
     </form>
 </div>
 
@@ -108,6 +122,16 @@
     </div>
 
     <div th:if="${#lists.isEmpty(people)}" class="empty-message">
+        <div class="card-title">
+            <span th:if="${allPeople == true}">👥 Список всех пользователей</span>
+            <span th:if="${allPeople == false}">🔍 Найденные пользователи по ФИО</span>
+        </div>
+
+        <div th:if="${people.isEmpty()}" class="empty-message">
+            <span class="empty-message-icon">ℹ️</span>
+            <div class="empty-message-text">Пользователи не найдены</div>
+            <div class="empty-message-subtext">Попробуйте изменить условия поиска</div>
+        </div>
         <span class="empty-message-icon">ℹ️</span>
         <div class="empty-message-text">Список сотрудников пуст</div>
         <div class="empty-message-subtext">

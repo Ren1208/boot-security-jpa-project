@@ -9,7 +9,6 @@ public class DigitalLibraryApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(DigitalLibraryApplication.class, args);
-		System.out.println(new BCryptPasswordEncoder().encode("12345"));
 	}
 
 }

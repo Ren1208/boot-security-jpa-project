@@ -1,5 +1,6 @@
 package io.github.ren1208.digital_library.controllers;
 
+import io.github.ren1208.digital_library.models.Book;
 import io.github.ren1208.digital_library.models.Person;
 import io.github.ren1208.digital_library.security.PersonDetails;
 import io.github.ren1208.digital_library.services.PeopleService;
@@ -12,6 +13,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * @author Artyom Semenchenko
@@ -31,8 +34,18 @@ public class PeopleController {
 
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
-    public String index(Model model) {
-        model.addAttribute("people", peopleService.findAll());
+    public String getAllPeopleOrSearch(@RequestParam(required = false) String query, Model model) {
+
+        if (query != null && !query.trim().isEmpty()) {
+            List<Person> foundPeople = peopleService.searchByNameOrLogin(query);
+            model.addAttribute("people", foundPeople);
+            model.addAttribute("allPeople", false);
+        } else {
+            List<Person> allPeople = peopleService.findAll();
+            model.addAttribute("people", allPeople);
+            model.addAttribute("allPeople", true);
+        }
+
         return "people/index";
     }
 
@@ -111,4 +124,6 @@ public class PeopleController {
         peopleService.delete(id);
         return "redirect:/people";
     }
+
+
 }

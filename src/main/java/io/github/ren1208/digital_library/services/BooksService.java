@@ -88,7 +88,7 @@ public class BooksService {
     }
 
     public List<Book> searchByTitle(String name) {
-        return booksRepository.findByNameStartingWith(name);
+        return booksRepository.findByNameStartingWithIgnoreCase(name);
     }
 
 

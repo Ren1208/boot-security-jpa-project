@@ -92,4 +92,8 @@ public class PeopleService {
         return peopleRepository.findByLogin(login);
     }
 
+    public List<Person> searchByNameOrLogin(String query) {
+        return peopleRepository.findByNameStartingWithIgnoreCaseOrLoginStartingWithIgnoreCase(query, query);
+    }
+
 }

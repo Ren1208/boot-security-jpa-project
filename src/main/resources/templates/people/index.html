@@ -1,9 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Список людей')}"></head>
+<head th:replace="~{fragments/layout :: head('Список пользователей')}"></head>
 <body>
 
 <div class="toolbar">
+    <form th:method="GET" th:action="@{/people}">
+        <label for="query">Поиск пользователя (ФИО, логин): </label>
+        <input type="text" id="query" name="query" th:value="${param.query}"/>
+        <input class="btn btn-info" type="submit" value="Искать!"/>
+    </form>
+
+    <span class="toolbar-divider">|</span>
+
+    <form th:method="GET" th:action="@{/people}">
+        <input class="btn btn-success" type="submit" value="👥 Все пользователи"/>
+    </form>
+
     <form th:method="GET" th:action="@{/hello}">
         <input class="btn btn-primary" type="submit" value="🏠 В главное меню"/>
     </form>
@@ -15,29 +27,30 @@
     ⚠️ У вас недостаточно прав для выполнения этого действия.
 </div>
 
-<div class="card card-info card-wide">
-    <div class="card-title">👥 Список людей</div>
+<div class="card card-info card-wide" th:if="${people}">
+    <div class="card-title">
+        <span th:if="${allPeople == true}">👥 Список всех пользователей</span>
+        <span th:if="${allPeople == false}">🔍 Найденные пользователи по ФИО</span>
+    </div>
 
-    <div th:if="${not #lists.isEmpty(people)}">
+    <div th:if="${people.isEmpty()}" class="empty-message">
+        <span class="empty-message-icon">ℹ️</span>
+        <div class="empty-message-text">Пользователи не найдены</div>
+        <div class="empty-message-subtext">Попробуйте изменить условия поиска</div>
+    </div>
+
+    <div th:unless="${people.isEmpty()}">
         <div th:each="person : ${people}" class="list-item">
             <span class="list-item-index" th:text="'#' + ${personStat.count}"></span>
             <a th:href="@{/people/{id}(id=${person.getPersonId()})}"
-               th:text="${person.getName()} + ' (' + ${person.getLogin()} + ')' + ', ' + ${person.getDateOfBirth()}"
+               th:text="${person.getName() + ', ' + person.getDateOfBirth() + ', ' + person.getLogin()}"
                class="list-item-link"></a>
         </div>
 
         <hr/>
 
         <div class="list-footer">
-            Всего людей: <span th:text="${#lists.size(people)}"></span>
-        </div>
-    </div>
-
-    <div th:if="${#lists.isEmpty(people)}" class="empty-message">
-        <span class="empty-message-icon">ℹ️</span>
-        <div class="empty-message-text">Список людей пуст</div>
-        <div class="empty-message-subtext">
-            На данный момент нет зарегистрированных пользователей
+            Всего: <span th:text="${#lists.size(people)}"></span>
         </div>
     </div>
 </div>

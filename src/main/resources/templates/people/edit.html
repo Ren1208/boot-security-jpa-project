@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Изменение человека')}"></head>
+<head th:replace="~{fragments/layout :: head('Изменение пользователя')}"></head>
 <body>
 
 <div class="toolbar">
-  <a th:href="@{/people}" class="btn btn-secondary">← К списку людей</a>
+  <a th:href="@{/people}" class="btn btn-secondary">← К списку пользователей</a>
   <span class="toolbar-divider">|</span>
   <form th:method="GET" th:action="@{/hello}">
     <input class="btn btn-primary" type="submit" value="🏠 В главное меню"/>
@@ -14,7 +14,7 @@
 <hr/>
 
 <div class="card card-warning">
-  <div class="card-title">✏️ Редактирование человека</div>
+  <div class="card-title">✏️ Редактирование пользователя</div>
 
   <div style="background-color: white; padding: 15px; border-radius: 4px;
                 margin-bottom: 20px; border-left: 4px solid #007bff;">
@@ -48,7 +48,7 @@
       <input class="btn btn-warning" type="submit" value="💾 Сохранить изменения"/>
       <span class="toolbar-divider">|</span>
       <a th:href="@{/people/{id}(id=${person.getPersonId()})}"
-         class="btn btn-secondary">← Назад к человеку</a>
+         class="btn btn-secondary">← Назад</a>
     </div>
   </form>
 </div>

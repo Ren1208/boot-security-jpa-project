@@ -13,6 +13,8 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Controller
 @RequestMapping("/staff")
 @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
@@ -29,8 +31,19 @@ public class StaffController {
     }
 
     @GetMapping
-    public String list(Model model) {
-        model.addAttribute("people", peopleService.findAll());
+    @PreAuthorize("hasAnyRole('ADMIN', 'SUPER_ADMIN')")
+    public String getAllPeopleOrSearch(@RequestParam(required = false) String query, Model model) {
+
+        if (query != null && !query.trim().isEmpty()) {
+            List<Person> foundPeople = peopleService.searchByNameOrLogin(query);
+            model.addAttribute("people", foundPeople);
+            model.addAttribute("allPeople", false);
+        } else {
+            List<Person> allPeople = peopleService.findAll();
+            model.addAttribute("people", allPeople);
+            model.addAttribute("allPeople", true);
+        }
+
         return "staff/index";
     }
 
